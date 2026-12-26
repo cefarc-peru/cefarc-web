@@ -18,9 +18,9 @@ cefarc-landing/
 
 Reemplace los textos en corchetes dentro de `index.html` y `script.js`:
 
-- `[Ciudad, Perú]` — sede institucional.
+- `[Trujillo, Perú]` — sede institucional.
 - `[correo@cefarc.org]` — correo oficial (y su atributo `mailto:`).
-- `[+51 000 000 000]` — teléfono institucional opcional.
+- `[+51 961 303 561]` — teléfono institucional opcional.
 - `[Enlace LinkedIn]` — elimine `data-placeholder-link` y coloque la URL real en `href`.
 - `[Dirección o Facultad, Ciudad, Perú]` — dirección postal o facultad.
 - Representantes, fechas reales de agenda y correo editorial dentro de `script.js`.
