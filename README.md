@@ -18,7 +18,6 @@ cefarc-landing/
 
 Reemplace los textos en corchetes pendientes dentro de `index.html` y `script.js`:
 
-- `[+51 000 000 000]` — teléfono institucional en `index.html` (registrado en el README remoto como `+51 961 303 561`).
 - Representantes, fechas reales de agenda y sede académica dentro de `index.html` y `script.js`.
 - Opcional: sustituya `assets/hero-bg.jpg` por una fotografía propia (manteniendo el nombre de archivo o actualizando la ruta relativa en `styles.css`).
 
