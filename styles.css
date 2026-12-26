@@ -427,6 +427,22 @@ aside[id] {
   flex-shrink: 0;
 }
 
+.brand__logo {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  flex-shrink: 0;
+  border-radius: var(--radius-none);
+}
+
+.brand__logo--on-dark {
+  width: 44px;
+  height: 44px;
+  background-color: var(--color-white);
+  padding: 3px;
+  border-radius: var(--radius-sm);
+}
+
 .brand__text {
   display: flex;
   flex-direction: column;
@@ -797,6 +813,16 @@ aside[id] {
   align-items: flex-start;
   justify-content: space-between;
   gap: 0.75rem;
+}
+
+.publication-cover__logo {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  background-color: var(--color-white);
+  padding: 2px;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
 }
 
 .publication-cover__series {

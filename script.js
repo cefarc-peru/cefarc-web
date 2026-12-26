@@ -309,8 +309,8 @@
               CEFARC se gobierna bajo principios de colegialidad, alternancia directiva y mérito académico. Reemplace los espacios en corchetes con los nombres vigentes de su junta directiva.
             </p>
             <ul class="modal-list">
-              <li><strong>Dirección General:</strong> [Nombre y apellidos del representante] · cefarccirculodeestudios@gmail.com</li>
-              <li><strong>Subdirección Académica y de Investigación:</strong> [Nombre y apellidos del representante]</li>
+              <li><strong>Dirección General:</strong> Gabriel Alejandro Cruz · cefarccirculodeestudios@gmail.com</li>
+              <li><strong>Secretaría General:</strong> Luis Sebastian Crespo Herrera</li>
               <li><strong>Comisión de Publicaciones y Editorial:</strong> [Nombre y apellidos del representante]</li>
               <li><strong>Comisión de Formación y Eventos:</strong> [Nombre y apellidos del representante]</li>
               <li><strong>Secretaría de Membresía y Relaciones Institucionales:</strong> [Nombre y apellidos del representante]</li>
@@ -324,13 +324,13 @@
       case "publicacion":
         return {
           eyebrow: "Publicación institucional",
-          title: "Anuario CEFARC · Edición 2027",
+          title: "Blog CEFARC - Edición 2027",
           html: `
             <p class="modal-text">
-              El <em>Anuario de Arbitraje y Resolución de Conflictos</em> constituye el órgano de difusión científica de CEFARC. Reúne estudios doctrinales, análisis de laudos relevantes y ensayos sobre mecanismos alternativos de solución de controversias.
+              El <em>Blog CEFARC de Arbitraje y Resolución de Conflictos</em> constituye el espacio de difusión académica y doctrinal de CEFARC. Reúne artículos breves, análisis de laudos relevantes y ensayos sobre mecanismos alternativos de solución de controversias.
             </p>
             <ul class="modal-list">
-              <li><strong>Periodicidad:</strong> Anual (edición digital de acceso abierto).</li>
+              <li><strong>Periodicidad:</strong> Publicación digital continua de acceso abierto.</li>
               <li><strong>Líneas temáticas:</strong> Arbitraje comercial, contratación pública, arbitraje de inversiones, mediación, negociación y JRD.</li>
               <li><strong>Cierre de recepción:</strong> [Fecha de cierre de convocatoria].</li>
               <li><strong>Envío de manuscritos:</strong> cefarccirculodeestudios@gmail.com</li>

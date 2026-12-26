@@ -7,7 +7,8 @@ Sitio web estático editorial e institucional para **CEFARC — Círculo de Estu
 ```text
 cefarc-landing/
 ├── assets/
-│   └── hero-bg.jpg    # Fotografía arquitectónica de fondo del hero
+│   ├── hero-bg.jpg        # Fotografía arquitectónica de fondo del hero
+│   └── logo-cefarc.png    # Logo oficial de CEFARC
 ├── index.html         # Estructura semántica y contenido institucional
 ├── styles.css         # Sistema de diseño editorial, variables CSS y responsive
 ├── script.js          # Menú móvil, scroll suave, modales accesibles y validación
