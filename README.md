@@ -16,14 +16,10 @@ cefarc-landing/
 
 ## Personalización antes de publicar
 
-Reemplace los textos en corchetes dentro de `index.html` y `script.js`:
+Reemplace los textos en corchetes pendientes dentro de `index.html` y `script.js`:
 
-- `[Trujillo, Perú]` — sede institucional.
-- `[correo@cefarc.org]` — correo oficial (y su atributo `mailto:`).
-- `[+51 961 303 561]` — teléfono institucional opcional.
-- `[Enlace LinkedIn]` — elimine `data-placeholder-link` y coloque la URL real en `href`.
-- `[Dirección o Facultad, Ciudad, Perú]` — dirección postal o facultad.
-- Representantes, fechas reales de agenda y correo editorial dentro de `script.js`.
+- `[+51 000 000 000]` — teléfono institucional en `index.html` (registrado en el README remoto como `+51 961 303 561`).
+- Representantes, fechas reales de agenda y sede académica dentro de `index.html` y `script.js`.
 - Opcional: sustituya `assets/hero-bg.jpg` por una fotografía propia (manteniendo el nombre de archivo o actualizando la ruta relativa en `styles.css`).
 
 > **Nota sobre formularios:** Al ser un sitio 100 % estático para GitHub Pages, los formularios de `INSCRIPCIONES`, `CONSULTAS`, `POSTULAR A LA MEMBRESÍA` y `SUSCRIBIRSE` validan los datos en el navegador y muestran una confirmación accesible. Para recibir registros en tiempo real, puede conectarlos a Formspree, Google Forms o a su correo institucional.

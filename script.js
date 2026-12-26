@@ -171,7 +171,7 @@
           html: `
             <form class="form" id="modal-form" data-form-type="consultas" novalidate>
               <p class="form__intro">
-                ¿Desea información sobre convenios académicos, publicaciones o participación en eventos? Escríbanos mediante este formulario o a [correo@cefarc.org].
+                ¿Desea información sobre convenios académicos, publicaciones o participación en eventos? Escríbanos mediante este formulario o a cefarccirculodeestudios@gmail.com.
               </p>
               <div class="field">
                 <label class="field__label" for="con-nombre">Nombre y apellidos</label>
@@ -309,7 +309,7 @@
               CEFARC se gobierna bajo principios de colegialidad, alternancia directiva y mérito académico. Reemplace los espacios en corchetes con los nombres vigentes de su junta directiva.
             </p>
             <ul class="modal-list">
-              <li><strong>Dirección General:</strong> [Nombre y apellidos del representante] · [correo@cefarc.org]</li>
+              <li><strong>Dirección General:</strong> [Nombre y apellidos del representante] · cefarccirculodeestudios@gmail.com</li>
               <li><strong>Subdirección Académica y de Investigación:</strong> [Nombre y apellidos del representante]</li>
               <li><strong>Comisión de Publicaciones y Editorial:</strong> [Nombre y apellidos del representante]</li>
               <li><strong>Comisión de Formación y Eventos:</strong> [Nombre y apellidos del representante]</li>
@@ -333,7 +333,7 @@
               <li><strong>Periodicidad:</strong> Anual (edición digital de acceso abierto).</li>
               <li><strong>Líneas temáticas:</strong> Arbitraje comercial, contratación pública, arbitraje de inversiones, mediación, negociación y JRD.</li>
               <li><strong>Cierre de recepción:</strong> [Fecha de cierre de convocatoria].</li>
-              <li><strong>Envío de manuscritos:</strong> [editorial@cefarc.org]</li>
+              <li><strong>Envío de manuscritos:</strong> cefarccirculodeestudios@gmail.com</li>
             </ul>
             <div class="modal-actions">
               <button type="button" class="btn btn--outline-dark btn--sm" data-open-modal="lineamientos">Ver lineamientos</button>
@@ -372,7 +372,7 @@
               La presente landing page estática de CEFARC no utiliza rastreadores publicitarios ni cookies de terceros. Los datos ingresados en los formularios se validan únicamente de forma local en su navegador hasta que la institución conecte un servicio receptor oficial.
             </p>
             <p class="modal-text">
-              Para ejercer derechos de acceso, rectificación o eliminación de datos personales vinculados a actividades académicas o convocatorias, escriba a <strong>[correo@cefarc.org]</strong>.
+              Para ejercer derechos de acceso, rectificación o eliminación de datos personales vinculados a actividades académicas o convocatorias, escriba a <strong>cefarccirculodeestudios@gmail.com</strong>.
             </p>
             <p class="modal-text">
               <em>Última actualización: [Mes y año de publicación].</em>
@@ -508,7 +508,7 @@
           <h3 class="form-success__title">${escapeHtml(msg.title)}</h3>
           <p class="form-success__text">${escapeHtml(msg.text)}</p>
           <p class="form-success__note">
-            Nota técnica (GitHub Pages): este sitio funciona de forma estática en el navegador. Para recibir envíos en tiempo real, conecte este formulario a Formspree, Google Forms o su correo institucional [correo@cefarc.org].
+            Nota técnica (GitHub Pages): este sitio funciona de forma estática en el navegador. Para recibir envíos en tiempo real, conecte este formulario a Formspree, Google Forms o su correo institucional cefarccirculodeestudios@gmail.com.
           </p>
         </div>
         <div class="modal-actions">
