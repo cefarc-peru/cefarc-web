@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiénes Somos y Directorio — CEFARC</title>
+  <meta name="description" content="Misión académica, pilares institucionales y directorio buscable de miembros y junta directiva de CEFARC.">
+  <meta name="theme-color" content="#0B1F3A">
+  <link rel="icon" type="image/png" href="./assets/logo-cefarc.png">
+
+  <!-- Google Fonts: Playfair Display & Source Sans 3 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <!-- Topbar institucional -->
+  <div class="topbar" role="region" aria-label="Información institucional de contacto">
+    <div class="container topbar__inner">
+      <div class="topbar__left">
+        <span class="topbar__item">Trujillo, Perú</span>
+      </div>
+      <div class="topbar__right">
+        <a class="topbar__link" href="mailto:cefarccirculodeestudios@gmail.com">cefarccirculodeestudios@gmail.com</a>
+        <span class="topbar__divider" aria-hidden="true">|</span>
+        <a class="topbar__link" href="https://www.linkedin.com/company/c%C3%ADrculo-de-estudios-y-formaci%C3%B3n-en-arbitraje-y-resoluci%C3%B3n-de-conflictos" target="_blank" rel="noopener noreferrer" aria-label="Perfil institucional de CEFARC en LinkedIn">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar sticky compartida -->
+  <header class="site-header" id="site-header">
+    <div class="container navbar">
+      <a class="brand" href="./index.html" aria-label="CEFARC — Inicio">
+        <img class="brand__logo" src="./assets/logo-cefarc.png" alt="Logo oficial de CEFARC" width="46" height="46">
+        <span class="brand__text">
+          <span class="brand__name">CEFARC</span>
+          <span class="brand__tagline">Círculo de Estudios y Formación en Arbitraje y Resolución de Conflictos</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li class="nav-item--dropdown">
+            <button
+              type="button"
+              class="nav-link nav-link--dropdown"
+              id="cefarc-dropdown-toggle"
+              aria-expanded="false"
+              aria-controls="cefarc-dropdown-menu"
+            >
+              CEFARC <span class="nav-caret" aria-hidden="true">▾</span>
+            </button>
+            <ul class="nav-dropdown" id="cefarc-dropdown-menu" hidden>
+              <li><a class="nav-dropdown__link" href="./normativas.html#estatuto">Estatuto</a></li>
+              <li><a class="nav-dropdown__link" href="./normativas.html#reglamentos">Normativas</a></li>
+            </ul>
+          </li>
+          <li><a class="nav-link" href="./index.html">Inicio</a></li>
+          <li><a class="nav-link" href="./quienes-somos.html" aria-current="page">Quiénes Somos</a></li>
+          <li><a class="nav-link" href="./membresia.html">Membresía</a></li>
+          <li><a class="nav-link" href="./formacion.html">Formación</a></li>
+          <li><a class="nav-link" href="./actualidad.html">Actualidad</a></li>
+          <li><a class="nav-link" href="./blog.html">Blog</a></li>
+          <li><a class="nav-link" href="./investigacion.html">Investigación</a></li>
+          <li><a class="nav-link" href="./contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="navbar__actions">
+        <a class="btn btn--outline-dark btn--sm navbar__cta" href="./membresia.html">Asociarse</a>
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Abrir menú de navegación"
+        >
+          <span class="nav-toggle__line"></span>
+          <span class="nav-toggle__line"></span>
+          <span class="nav-toggle__line"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú móvil -->
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <div class="container mobile-nav__inner">
+        <ul class="mobile-nav__list" aria-label="Navegación móvil">
+          <li>
+            <span class="mobile-nav__group-label">Institución · CEFARC</span>
+            <ul class="mobile-nav__sublist">
+              <li><a class="mobile-nav__sublink" href="./normativas.html#estatuto">Estatuto</a></li>
+              <li><a class="mobile-nav__sublink" href="./normativas.html#reglamentos">Normativas</a></li>
+            </ul>
+          </li>
+          <li><a class="mobile-nav__link" href="./index.html">Inicio</a></li>
+          <li><a class="mobile-nav__link" href="./quienes-somos.html" aria-current="page">Quiénes Somos</a></li>
+          <li><a class="mobile-nav__link" href="./membresia.html">Membresía</a></li>
+          <li><a class="mobile-nav__link" href="./formacion.html">Formación</a></li>
+          <li><a class="mobile-nav__link" href="./actualidad.html">Actualidad</a></li>
+          <li><a class="mobile-nav__link" href="./blog.html">Blog</a></li>
+          <li><a class="mobile-nav__link" href="./investigacion.html">Investigación</a></li>
+          <li><a class="mobile-nav__link" href="./contacto.html">Contacto</a></li>
+        </ul>
+        <a class="btn btn--primary mobile-nav__cta" href="./membresia.html">Asociarse</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <section class="page-hero">
+      <div class="hero__backdrop" aria-hidden="true"></div>
+      <div class="container page-hero__inner">
+        <nav class="breadcrumb" aria-label="Ruta de navegación">
+          <ol class="breadcrumb__list">
+            <li><a class="breadcrumb__link" href="./index.html">Inicio</a></li>
+            <li class="breadcrumb__sep" aria-hidden="true">/</li>
+            <li aria-current="page">Quiénes Somos</li>
+          </ol>
+        </nav>
+        <p class="eyebrow eyebrow--accent-light">Identidad institucional</p>
+        <h1 class="page-hero__title">Quiénes Somos y Directorio</h1>
+        <div class="rule-short rule-short--light" aria-hidden="true"></div>
+        <p class="page-hero__subtitle">Misión académica, pilares formativos y directorio buscable de representantes, comisiones e investigadores de CEFARC.</p>
+      </div>
+    </section>
+    <section class="section section--light">
+      <div class="container about-grid">
+        <div class="about-grid__intro">
+          <p class="eyebrow eyebrow--cobalt">Nuestra misión</p>
+          <h2 class="section__title">Rigor doctrinal y compromiso con la cultura arbitral</h2>
+          <div class="rule-short" aria-hidden="true"></div>
+          <p class="body-text">
+            CEFARC — Círculo de Estudios y Formación en Arbitraje y Resolución de Conflictos — es una asociación académica con sede en Trujillo, Perú, dedicada a fomentar el estudio sistemático del arbitraje nacional e internacional y de los mecanismos colaborativos de solución de controversias.
+          </p>
+          <p class="body-text">
+            Promovemos una comunidad universitaria crítica, ética y abierta al diálogo interdisciplinario entre estudiantes, egresados, árbitros y docentes especializados.
+          </p>
+          <div class="hero__actions" style="margin-top:1.75rem;">
+            <a class="btn btn--outline-dark btn--sm" href="./normativas.html#estatuto">Ver Estatuto</a>
+            <a class="btn btn--primary btn--sm" href="./membresia.html">Postular a membresía</a>
+          </div>
+        </div>
+        <div class="pillars" aria-label="Pilares institucionales">
+          <article class="pillar">
+            <span class="pillar__num" aria-hidden="true">01</span>
+            <div class="pillar__body">
+              <h3 class="pillar__title">Investigación</h3>
+              <p class="pillar__text">Grupos permanentes de análisis doctrinal, seguimiento de criterios judiciales y estudios de derecho arbitral comparado.</p>
+            </div>
+          </article>
+          <article class="pillar">
+            <span class="pillar__num" aria-hidden="true">02</span>
+            <div class="pillar__body">
+              <h3 class="pillar__title">Publicaciones</h3>
+              <p class="pillar__text">Difusión académica de acceso abierto mediante el Blog CEFARC, documentos de trabajo y cuadernos de jurisprudencia.</p>
+            </div>
+          </article>
+          <article class="pillar">
+            <span class="pillar__num" aria-hidden="true">03</span>
+            <div class="pillar__body">
+              <h3 class="pillar__title">Formación</h3>
+              <p class="pillar__text">Foros, conferencias magistrales, talleres prácticos y preparación continua para competencias de arbitraje.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--light" id="directorio" style="border-top:1px solid var(--color-border-light);">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:2rem;">
+          <div>
+            <p class="eyebrow eyebrow--cobalt">Organización interna</p>
+            <h2 class="section__title">Directorio institucional</h2>
+          </div>
+          <p class="section-header__desc">
+            Filtre por cargo o categoría, o busque por nombre, comisión o especialidad.
+          </p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-bar__controls">
+            <div class="search-box" role="search">
+              <svg class="search-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+              <label class="sr-only" for="directory-search">Buscar en el directorio</label>
+              <input class="search-box__input" id="directory-search" type="search" placeholder="Buscar por nombre, cargo o comisión...">
+            </div>
+            <div>
+              <label class="sr-only" for="directory-filter">Filtrar por categoría</label>
+              <select class="filter-select" id="directory-filter">
+                <option value="Todos">Todas las categorías</option>
+                <option value="Junta Directiva">Junta Directiva</option>
+                <option value="Comisiones">Comisiones</option>
+                <option value="Investigadores Asociados">Investigadores Asociados</option>
+                <option value="Miembros Ordinarios">Miembros Ordinarios</option>
+              </select>
+            </div>
+          </div>
+          <div class="filter-bar__meta">
+            <span id="directory-count" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="directory-grid" id="directory-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer institucional compartido -->
+  <footer class="site-footer" id="contacto">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand brand--light" href="./index.html" aria-label="CEFARC — Volver al inicio">
+            <img class="brand__logo brand__logo--on-dark" src="./assets/logo-cefarc.png" alt="Logo oficial de CEFARC" width="44" height="44">
+            <span class="brand__text">
+              <span class="brand__name brand__name--light">CEFARC</span>
+              <span class="brand__tagline brand__tagline--light">Círculo de Estudios y Formación en Arbitraje y Resolución de Conflictos</span>
+            </span>
+          </a>
+          <address class="footer-contact">
+            <span>Trujillo, Perú</span>
+            <a href="mailto:cefarccirculodeestudios@gmail.com">cefarccirculodeestudios@gmail.com</a>
+            <a href="tel:+51961303561">+51 961 303 561</a>
+          </address>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col__title">Círculo</h3>
+          <ul class="footer-col__list">
+            <li><a href="./quienes-somos.html">Quiénes Somos</a></li>
+            <li><a href="./quienes-somos.html#directorio">Directorio</a></li>
+            <li><a href="./normativas.html#estatuto">Estatuto</a></li>
+            <li><a href="./normativas.html#reglamentos">Normativas</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col__title">Comunidad</h3>
+          <ul class="footer-col__list">
+            <li><a href="./membresia.html">Membresía</a></li>
+            <li><a href="./actualidad.html">Actualidad</a></li>
+            <li><a href="./contacto.html">Contacto</a></li>
+            <li><a href="https://www.linkedin.com/company/c%C3%ADrculo-de-estudios-y-formaci%C3%B3n-en-arbitraje-y-resoluci%C3%B3n-de-conflictos" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col__title">Formación</h3>
+          <ul class="footer-col__list">
+            <li><a href="./formacion.html">Agenda académica</a></li>
+            <li><a href="./blog.html">Blog CEFARC</a></li>
+            <li><a href="./investigacion.html">Investigación</a></li>
+            <li><a href="./investigacion.html#lineamientos">Lineamientos editoriales</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-col--newsletter">
+          <h3 class="footer-col__title">Boletín</h3>
+          <p class="footer-col__text">
+            Reciba convocatorias académicas, llamados a publicación y notas de actualización en arbitraje.
+          </p>
+          <button type="button" class="btn btn--outline-light btn--sm" data-open-modal="boletin">
+            Suscribirse
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-bottom__copy">© 2026 CEFARC. Todos los derechos reservados.</p>
+        <div class="footer-bottom__links">
+          <a href="https://www.linkedin.com/company/c%C3%ADrculo-de-estudios-y-formaci%C3%B3n-en-arbitraje-y-resoluci%C3%B3n-de-conflictos" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <span class="footer-bottom__divider" aria-hidden="true">|</span>
+          <button type="button" class="footer-link-btn" data-open-modal="privacidad">Políticas de privacidad</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sistema de modales accesible -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal" id="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+      <div class="modal__header">
+        <div>
+          <p class="eyebrow eyebrow--cobalt modal__eyebrow" id="modal-eyebrow"></p>
+          <h2 class="modal__title" id="modal-title"></h2>
+        </div>
+        <button type="button" class="modal__close" id="modal-close" aria-label="Cerrar ventana">
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+      <div class="modal__body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Aviso sutil -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./data/cefarc-data.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
