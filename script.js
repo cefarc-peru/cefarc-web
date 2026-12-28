@@ -1,14 +1,30 @@
 (() => {
   "use strict";
 
-  const EVENT_OPTIONS = [
-    "Foro Nacional sobre Arbitraje en Contrataciones con el Estado y Control Judicial del Laudo (18 MAY)",
-    "Conferencia Magistral: Estándares Probatorios y Bifurcación en el Arbitraje Comercial (06 JUN)",
-    "Taller Práctico de Redacción de Convenios Arbitrales y Escritos Postulatorios (22 JUL)"
-  ];
+  const DATA = window.CEFARC_DATA || {
+    site: { email: "cefarccirculodeestudios@gmail.com" },
+    members: [],
+    articles: [],
+    news: [],
+    events: [],
+    sessions: [],
+    researchGroups: [],
+    institutionalPapers: [],
+    regulations: []
+  };
+
+  const EVENT_OPTIONS = DATA.events.length
+    ? DATA.events.map((ev) => ev.modalValue)
+    : [
+        "Foro Nacional sobre Arbitraje en Contrataciones con el Estado y Control Judicial del Laudo (18 MAY)",
+        "Conferencia Magistral: Estándares Probatorios y Bifurcación en el Arbitraje Comercial (06 JUN)",
+        "Taller Práctico de Redacción de Convenios Arbitrales y Escritos Postulatorios (22 JUL)"
+      ];
 
   const navToggle = document.getElementById("nav-toggle");
   const mobileNav = document.getElementById("mobile-nav");
+  const dropdownToggle = document.getElementById("cefarc-dropdown-toggle");
+  const dropdownMenu = document.getElementById("cefarc-dropdown-menu");
   const modalBackdrop = document.getElementById("modal-backdrop");
   const modalDialog = document.getElementById("modal-dialog");
   const modalEyebrow = document.getElementById("modal-eyebrow");
@@ -25,12 +41,18 @@
      ------------------------------------------------------------------------ */
 
   const escapeHtml = (value) =>
-    String(value)
+    String(value ?? "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
+
+  const normalizeText = (value) =>
+    String(value ?? "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
 
   const isValidEmail = (email) =>
     /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
@@ -46,6 +68,34 @@
   };
 
   /* ------------------------------------------------------------------------
+     Menú desplegable institucional (CEFARC ▾)
+     ------------------------------------------------------------------------ */
+
+  const setDropdownState = (isOpen) => {
+    if (!dropdownToggle || !dropdownMenu) return;
+    dropdownToggle.setAttribute("aria-expanded", String(isOpen));
+    dropdownMenu.hidden = !isOpen;
+  };
+
+  if (dropdownToggle && dropdownMenu) {
+    dropdownToggle.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const expanded = dropdownToggle.getAttribute("aria-expanded") === "true";
+      setDropdownState(!expanded);
+    });
+
+    document.addEventListener("click", (event) => {
+      if (
+        !dropdownMenu.hidden &&
+        !dropdownMenu.contains(event.target) &&
+        !dropdownToggle.contains(event.target)
+      ) {
+        setDropdownState(false);
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      Menú móvil y scroll suave
      ------------------------------------------------------------------------ */
 
@@ -57,7 +107,7 @@
       isOpen ? "Cerrar menú de navegación" : "Abrir menú de navegación"
     );
     mobileNav.hidden = !isOpen;
-    document.body.classList.toggle("is-locked", isOpen && modalBackdrop.hidden);
+    document.body.classList.toggle("is-locked", isOpen && (!modalBackdrop || modalBackdrop.hidden));
   };
 
   if (navToggle && mobileNav) {
@@ -73,7 +123,7 @@
     });
 
     window.addEventListener("resize", () => {
-      if (window.innerWidth >= 1140) {
+      if (window.innerWidth >= 1200) {
         setMobileNavState(false);
       }
     });
@@ -85,7 +135,7 @@
       if (placeholderLabel) {
         event.preventDefault();
         showToast(
-          `Enlace pendiente de configuración: reemplace ${placeholderLabel} en index.html con su URL institucional.`
+          `Enlace pendiente de configuración: reemplace ${placeholderLabel} con su URL oficial.`
         );
         return;
       }
@@ -105,7 +155,179 @@
   });
 
   /* ------------------------------------------------------------------------
-     Contenido de modales (formularios e información editorial)
+     Validación compartida de formularios (modales y formularios embebidos)
+     ------------------------------------------------------------------------ */
+
+  const setFieldError = (form, inputEl, errorId, message) => {
+    const errorEl = form.querySelector(`#${errorId}`) || document.getElementById(errorId);
+    if (!inputEl || !errorEl) return;
+    if (message) {
+      inputEl.setAttribute("aria-invalid", "true");
+      errorEl.textContent = message;
+    } else {
+      inputEl.removeAttribute("aria-invalid");
+      errorEl.textContent = "";
+    }
+  };
+
+  const attachFormHandler = (form, onSuccess) => {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const formType = form.getAttribute("data-form-type");
+      let firstInvalid = null;
+      let isValid = true;
+
+      const checkRequiredText = (id, label, minLen = 2) => {
+        const el = form.querySelector(`#${id}`);
+        if (!el) return;
+        if (el.value.trim().length < minLen) {
+          setFieldError(form, el, `err-${id}`, `Ingrese ${label}.`);
+          isValid = false;
+          if (!firstInvalid) firstInvalid = el;
+        } else {
+          setFieldError(form, el, `err-${id}`, "");
+        }
+      };
+
+      const checkEmail = (id) => {
+        const el = form.querySelector(`#${id}`);
+        if (!el) return;
+        const val = el.value.trim();
+        if (!val) {
+          setFieldError(form, el, `err-${id}`, "Ingrese su correo electrónico.");
+          isValid = false;
+          if (!firstInvalid) firstInvalid = el;
+        } else if (!isValidEmail(val)) {
+          setFieldError(form, el, `err-${id}`, "Ingrese un correo electrónico válido.");
+          isValid = false;
+          if (!firstInvalid) firstInvalid = el;
+        } else {
+          setFieldError(form, el, `err-${id}`, "");
+        }
+      };
+
+      const checkCheckbox = (id, msg) => {
+        const el = form.querySelector(`#${id}`);
+        if (!el) return;
+        if (!el.checked) {
+          setFieldError(form, el, `err-${id}`, msg);
+          isValid = false;
+          if (!firstInvalid) firstInvalid = el;
+        } else {
+          setFieldError(form, el, `err-${id}`, "");
+        }
+      };
+
+      if (formType === "inscripcion") {
+        checkRequiredText("ins-evento", "una actividad académica");
+        checkRequiredText("ins-nombre", "su nombre y apellidos", 3);
+        checkEmail("ins-correo");
+        checkRequiredText("ins-institucion", "su universidad o institución", 2);
+        checkCheckbox("ins-acepto", "Debe autorizar el uso de sus datos para continuar.");
+      } else if (formType === "consultas") {
+        checkRequiredText("con-nombre", "su nombre y apellidos", 3);
+        checkEmail("con-correo");
+        checkRequiredText("con-asunto", "un asunto de consulta", 1);
+        checkRequiredText("con-mensaje", "un mensaje de al menos 10 caracteres", 10);
+      } else if (formType === "boletin") {
+        checkEmail("bol-correo");
+        checkCheckbox("bol-acepto", "Debe aceptar la suscripción al boletín.");
+      } else if (formType === "membresia") {
+        checkRequiredText("mem-nombre", "su nombre y apellidos", 3);
+        checkEmail("mem-correo");
+        checkRequiredText("mem-perfil", "una modalidad de interés", 1);
+        checkCheckbox("mem-acepto", "Debe confirmar su conformidad para continuar.");
+      } else if (formType === "page-membresia") {
+        checkRequiredText("pmem-nombre", "su nombre y apellidos", 3);
+        checkEmail("pmem-correo");
+        checkRequiredText("pmem-universidad", "su universidad o institución", 2);
+        checkRequiredText("pmem-perfil", "una modalidad de interés", 1);
+        checkCheckbox("pmem-acepto", "Debe confirmar su conformidad para continuar.");
+      } else if (formType === "page-contacto") {
+        checkRequiredText("pcon-nombre", "su nombre y apellidos", 3);
+        checkEmail("pcon-correo");
+        checkRequiredText("pcon-asunto", "un asunto de consulta", 1);
+        checkRequiredText("pcon-mensaje", "un mensaje de al menos 10 caracteres", 10);
+      }
+
+      if (!isValid) {
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      const successMap = {
+        inscripcion: {
+          title: "Solicitud de inscripción registrada",
+          text: "Sus datos fueron validados correctamente para la actividad seleccionada."
+        },
+        consultas: {
+          title: "Consulta validada con éxito",
+          text: "Su mensaje está listo para ser atendido por el equipo institucional de CEFARC."
+        },
+        "page-contacto": {
+          title: "Consulta validada con éxito",
+          text: "Su mensaje está listo para ser remitido a cefarccirculodeestudios@gmail.com."
+        },
+        boletin: {
+          title: "Suscripción al boletín confirmada",
+          text: "Su correo electrónico quedó validado para recibir las novedades académicas de CEFARC."
+        },
+        membresia: {
+          title: "Preinscripción de membresía registrada",
+          text: "Agradecemos su interés en integrar los grupos permanentes de investigación y formación de CEFARC."
+        },
+        "page-membresia": {
+          title: "Postulación registrada localmente",
+          text: "Agradecemos su interés en la convocatoria semestral de CEFARC. Sus datos pasaron la validación correctamente."
+        }
+      };
+
+      const msg = successMap[formType] || {
+        title: "Formulario validado",
+        text: "La información se procesó correctamente."
+      };
+
+      onSuccess(msg, form);
+    });
+  };
+
+  /* ------------------------------------------------------------------------
+     Formularios embebidos (membresia.html y contacto.html)
+     ------------------------------------------------------------------------ */
+
+  document.querySelectorAll("[data-inline-form]").forEach((form) => {
+    attachFormHandler(form, (msg, targetForm) => {
+      const resultEl = document.createElement("div");
+      resultEl.className = "form-success";
+      resultEl.setAttribute("role", "status");
+      resultEl.setAttribute("aria-live", "polite");
+      resultEl.innerHTML = `
+        <h3 class="form-success__title">${escapeHtml(msg.title)}</h3>
+        <p class="form-success__text">${escapeHtml(msg.text)}</p>
+        <p class="form-success__note">
+          Nota técnica (GitHub Pages): este sitio es estático. Para recibir envíos en tiempo real, conecte el formulario a Formspree, Google Forms o escriba directamente a <strong>${escapeHtml(DATA.site.email)}</strong>.
+        </p>
+        <div class="modal-actions" style="justify-content:flex-start;">
+          <button type="button" class="btn btn--outline-dark btn--sm" data-reset-inline>Enviar otro registro</button>
+        </div>
+      `;
+      const wrapper = targetForm.parentElement;
+      targetForm.hidden = true;
+      wrapper.appendChild(resultEl);
+
+      const resetBtn = resultEl.querySelector("[data-reset-inline]");
+      resetBtn.addEventListener("click", () => {
+        resultEl.remove();
+        targetForm.reset();
+        targetForm.hidden = false;
+        const firstInput = targetForm.querySelector("input, select, textarea");
+        if (firstInput) firstInput.focus();
+      });
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     Contenido de modales
      ------------------------------------------------------------------------ */
 
   const buildEventOptionsMarkup = (selectedEvent) =>
@@ -306,7 +528,7 @@
           title: "Representantes del círculo",
           html: `
             <p class="modal-text">
-              CEFARC se gobierna bajo principios de colegialidad, alternancia directiva y mérito académico. Reemplace los espacios en corchetes con los nombres vigentes de su junta directiva.
+              CEFARC se gobierna bajo principios de colegialidad, alternancia directiva y mérito académico.
             </p>
             <ul class="modal-list">
               <li><strong>Dirección General:</strong> Gabriel Alejandro Cruz · cefarccirculodeestudios@gmail.com</li>
@@ -316,6 +538,7 @@
               <li><strong>Secretaría de Membresía y Relaciones Institucionales:</strong> [Nombre y apellidos del representante]</li>
             </ul>
             <div class="modal-actions">
+              <a class="btn btn--outline-dark btn--sm" href="./quienes-somos.html#directorio">Ver directorio completo</a>
               <button type="button" class="btn btn--primary btn--sm" data-close-modal>Cerrar</button>
             </div>
           `
@@ -336,8 +559,8 @@
               <li><strong>Envío de manuscritos:</strong> cefarccirculodeestudios@gmail.com</li>
             </ul>
             <div class="modal-actions">
-              <button type="button" class="btn btn--outline-dark btn--sm" data-open-modal="lineamientos">Ver lineamientos</button>
-              <button type="button" class="btn btn--primary btn--sm" data-close-modal>Cerrar</button>
+              <a class="btn btn--outline-dark btn--sm" href="./blog.html">Ir al Blog</a>
+              <button type="button" class="btn btn--primary btn--sm" data-open-modal="lineamientos">Ver lineamientos</button>
             </div>
           `
         };
@@ -358,6 +581,7 @@
               <li><strong>Evaluación:</strong> Revisión editorial preliminar y arbitraje por pares bajo modalidad doble ciego.</li>
             </ul>
             <div class="modal-actions">
+              <a class="btn btn--outline-dark btn--sm" href="./investigacion.html#lineamientos">Ver página completa</a>
               <button type="button" class="btn btn--primary btn--sm" data-close-modal>Entendido</button>
             </div>
           `
@@ -369,7 +593,7 @@
           title: "Políticas de privacidad",
           html: `
             <p class="modal-text">
-              La presente landing page estática de CEFARC no utiliza rastreadores publicitarios ni cookies de terceros. Los datos ingresados en los formularios se validan únicamente de forma local en su navegador hasta que la institución conecte un servicio receptor oficial.
+              El presente sitio web estático de CEFARC no utiliza rastreadores publicitarios ni cookies de terceros. Los datos ingresados en los formularios se validan únicamente de forma local en su navegador hasta que la institución conecte un servicio receptor oficial.
             </p>
             <p class="modal-text">
               Para ejercer derechos de acceso, rectificación o eliminación de datos personales vinculados a actividades académicas o convocatorias, escriba a <strong>cefarccirculodeestudios@gmail.com</strong>.
@@ -383,142 +607,26 @@
           `
         };
 
+      case "news": {
+        const newsId = triggerEl?.getAttribute("data-open-news");
+        const item = DATA.news.find((n) => n.id === newsId);
+        if (!item) return null;
+        return {
+          eyebrow: `${item.category} · ${item.date}`,
+          title: item.title,
+          html: `
+            ${item.body.map((p) => `<p class="modal-text">${escapeHtml(p)}</p>`).join("")}
+            <div class="modal-actions">
+              ${item.ctaLink ? `<a class="btn btn--outline-dark btn--sm" href="${escapeHtml(item.ctaLink)}">${escapeHtml(item.ctaLabel || "Ver más")}</a>` : ""}
+              <button type="button" class="btn btn--primary btn--sm" data-close-modal>Cerrar</button>
+            </div>
+          `
+        };
+      }
+
       default:
         return null;
     }
-  };
-
-  /* ------------------------------------------------------------------------
-     Validación y confirmación de formularios
-     ------------------------------------------------------------------------ */
-
-  const setFieldError = (inputEl, errorId, message) => {
-    const errorEl = document.getElementById(errorId);
-    if (!inputEl || !errorEl) return;
-    if (message) {
-      inputEl.setAttribute("aria-invalid", "true");
-      errorEl.textContent = message;
-    } else {
-      inputEl.removeAttribute("aria-invalid");
-      errorEl.textContent = "";
-    }
-  };
-
-  const attachFormHandler = (form) => {
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const formType = form.getAttribute("data-form-type");
-      let firstInvalid = null;
-      let isValid = true;
-
-      const checkRequiredText = (id, label, minLen = 2) => {
-        const el = form.querySelector(`#${id}`);
-        if (!el) return;
-        const val = el.value.trim();
-        if (val.length < minLen) {
-          setFieldError(el, `err-${id}`, `Ingrese ${label}.`);
-          isValid = false;
-          if (!firstInvalid) firstInvalid = el;
-        } else {
-          setFieldError(el, `err-${id}`, "");
-        }
-      };
-
-      const checkEmail = (id) => {
-        const el = form.querySelector(`#${id}`);
-        if (!el) return;
-        const val = el.value.trim();
-        if (!val) {
-          setFieldError(el, `err-${id}`, "Ingrese su correo electrónico.");
-          isValid = false;
-          if (!firstInvalid) firstInvalid = el;
-        } else if (!isValidEmail(val)) {
-          setFieldError(el, `err-${id}`, "Ingrese un correo electrónico válido.");
-          isValid = false;
-          if (!firstInvalid) firstInvalid = el;
-        } else {
-          setFieldError(el, `err-${id}`, "");
-        }
-      };
-
-      const checkCheckbox = (id, msg) => {
-        const el = form.querySelector(`#${id}`);
-        if (!el) return;
-        if (!el.checked) {
-          setFieldError(el, `err-${id}`, msg);
-          isValid = false;
-          if (!firstInvalid) firstInvalid = el;
-        } else {
-          setFieldError(el, `err-${id}`, "");
-        }
-      };
-
-      if (formType === "inscripcion") {
-        checkRequiredText("ins-evento", "una actividad académica");
-        checkRequiredText("ins-nombre", "su nombre y apellidos", 3);
-        checkEmail("ins-correo");
-        checkRequiredText("ins-institucion", "su universidad o institución", 2);
-        checkCheckbox("ins-acepto", "Debe autorizar el uso de sus datos para continuar.");
-      } else if (formType === "consultas") {
-        checkRequiredText("con-nombre", "su nombre y apellidos", 3);
-        checkEmail("con-correo");
-        checkRequiredText("con-asunto", "un asunto de consulta", 1);
-        checkRequiredText("con-mensaje", "un mensaje de al menos 10 caracteres", 10);
-      } else if (formType === "boletin") {
-        checkEmail("bol-correo");
-        checkCheckbox("bol-acepto", "Debe aceptar la suscripción al boletín.");
-      } else if (formType === "membresia") {
-        checkRequiredText("mem-nombre", "su nombre y apellidos", 3);
-        checkEmail("mem-correo");
-        checkRequiredText("mem-perfil", "una modalidad de interés", 1);
-        checkCheckbox("mem-acepto", "Debe confirmar su conformidad para continuar.");
-      }
-
-      if (!isValid) {
-        if (firstInvalid) firstInvalid.focus();
-        return;
-      }
-
-      const successMessages = {
-        inscripcion: {
-          title: "Solicitud de inscripción registrada",
-          text: "Sus datos fueron validados correctamente para la actividad seleccionada."
-        },
-        consultas: {
-          title: "Consulta validada con éxito",
-          text: "Su mensaje está listo para ser atendido por el equipo institucional de CEFARC."
-        },
-        boletin: {
-          title: "Suscripción al boletín confirmada",
-          text: "Su correo electrónico quedó validado para recibir las novedades académicas de CEFARC."
-        },
-        membresia: {
-          title: "Preinscripción de membresía registrada",
-          text: "Agradecemos su interés en integrar los grupos permanentes de investigación y formación de CEFARC."
-        }
-      };
-
-      const msg = successMessages[formType] || {
-        title: "Formulario validado",
-        text: "La información se procesó correctamente."
-      };
-
-      modalBody.innerHTML = `
-        <div class="form-success" role="status" aria-live="polite">
-          <h3 class="form-success__title">${escapeHtml(msg.title)}</h3>
-          <p class="form-success__text">${escapeHtml(msg.text)}</p>
-          <p class="form-success__note">
-            Nota técnica (GitHub Pages): este sitio funciona de forma estática en el navegador. Para recibir envíos en tiempo real, conecte este formulario a Formspree, Google Forms o su correo institucional cefarccirculodeestudios@gmail.com.
-          </p>
-        </div>
-        <div class="modal-actions">
-          <button type="button" class="btn btn--primary btn--sm" data-close-modal>Cerrar</button>
-        </div>
-      `;
-
-      const closeBtn = modalBody.querySelector("[data-close-modal]");
-      if (closeBtn) closeBtn.focus();
-    });
   };
 
   /* ------------------------------------------------------------------------
@@ -541,6 +649,7 @@
     }
 
     setMobileNavState(false);
+    setDropdownState(false);
 
     modalEyebrow.textContent = config.eyebrow;
     modalTitle.textContent = config.title;
@@ -548,7 +657,22 @@
 
     const form = modalBody.querySelector("#modal-form");
     if (form) {
-      attachFormHandler(form);
+      attachFormHandler(form, (msg) => {
+        modalBody.innerHTML = `
+          <div class="form-success" role="status" aria-live="polite">
+            <h3 class="form-success__title">${escapeHtml(msg.title)}</h3>
+            <p class="form-success__text">${escapeHtml(msg.text)}</p>
+            <p class="form-success__note">
+              Nota técnica (GitHub Pages): este sitio funciona de forma estática en el navegador. Para recibir envíos en tiempo real, conecte este formulario a Formspree, Google Forms o su correo institucional cefarccirculodeestudios@gmail.com.
+            </p>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn btn--primary btn--sm" data-close-modal>Cerrar</button>
+          </div>
+        `;
+        const closeBtn = modalBody.querySelector("[data-close-modal]");
+        if (closeBtn) closeBtn.focus();
+      });
     }
 
     modalBackdrop.hidden = false;
@@ -581,6 +705,13 @@
       return;
     }
 
+    const newsTrigger = event.target.closest("[data-open-news]");
+    if (newsTrigger) {
+      event.preventDefault();
+      openModal("news", newsTrigger);
+      return;
+    }
+
     if (event.target.closest("[data-close-modal]")) {
       event.preventDefault();
       closeModal();
@@ -603,6 +734,9 @@
     if (event.key === "Escape") {
       if (modalBackdrop && !modalBackdrop.hidden) {
         closeModal();
+      } else if (dropdownMenu && !dropdownMenu.hidden) {
+        setDropdownState(false);
+        dropdownToggle.focus();
       } else if (navToggle && navToggle.getAttribute("aria-expanded") === "true") {
         setMobileNavState(false);
         navToggle.focus();
@@ -624,4 +758,474 @@
       }
     }
   });
+
+  /* ------------------------------------------------------------------------
+     Vistas dinámicas multipágina
+     ------------------------------------------------------------------------ */
+
+  /* 1. Blog CEFARC (blog.html) */
+  const blogFeed = document.getElementById("blog-feed");
+  if (blogFeed) {
+    const searchInput = document.getElementById("blog-search");
+    const countEl = document.getElementById("blog-count");
+    const chipButtons = Array.from(document.querySelectorAll("[data-blog-category]"));
+    let activeCategory = "Todos";
+
+    const renderBlog = () => {
+      const q = normalizeText(searchInput?.value || "");
+      const filtered = DATA.articles.filter((article) => {
+        const matchCat = activeCategory === "Todos" || article.category === activeCategory;
+        if (!matchCat) return false;
+        if (!q) return true;
+        const haystack = normalizeText(
+          `${article.title} ${article.excerpt} ${article.category} ${article.author.name} ${article.author.role}`
+        );
+        return haystack.includes(q);
+      });
+
+      if (countEl) {
+        countEl.textContent = `${filtered.length} ${filtered.length === 1 ? "artículo publicado" : "artículos publicados"}`;
+      }
+
+      if (!filtered.length) {
+        blogFeed.innerHTML = `
+          <div class="empty-state">
+            <h3 class="empty-state__title">No se encontraron artículos</h3>
+            <p class="empty-state__text">Pruebe con otro término de búsqueda o seleccione la categoría «Todos».</p>
+          </div>
+        `;
+        return;
+      }
+
+      blogFeed.innerHTML = filtered
+        .map(
+          (article) => `
+            <article class="article-card">
+              <div class="article-card__meta">
+                <span>${escapeHtml(article.category)}</span>
+                <span class="article-card__date">${escapeHtml(article.date)} · ${escapeHtml(article.readingTime)}</span>
+              </div>
+              <h2 class="article-card__title">
+                <a href="./articulo.html?slug=${encodeURIComponent(article.slug)}">${escapeHtml(article.title)}</a>
+              </h2>
+              <p class="article-card__excerpt">${escapeHtml(article.excerpt)}</p>
+              <div class="article-card__footer">
+                <div class="author-inline">
+                  <span class="author-avatar" aria-hidden="true">${escapeHtml(article.author.initials)}</span>
+                  <div>
+                    <p class="author-inline__name">${escapeHtml(article.author.name)}</p>
+                    <p class="author-inline__role">${escapeHtml(article.author.role)}</p>
+                  </div>
+                </div>
+                <a class="link-arrow link-arrow--cobalt" href="./articulo.html?slug=${encodeURIComponent(article.slug)}">
+                  Leer artículo <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+          `
+        )
+        .join("");
+    };
+
+    chipButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeCategory = btn.getAttribute("data-blog-category") || "Todos";
+        chipButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
+        renderBlog();
+      });
+    });
+
+    if (searchInput) searchInput.addEventListener("input", renderBlog);
+    renderBlog();
+  }
+
+  /* 2. Lector de artículo individual (articulo.html) */
+  const articleRoot = document.getElementById("article-root");
+  if (articleRoot && DATA.articles.length) {
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get("slug");
+    const article = DATA.articles.find((a) => a.slug === slug) || DATA.articles[0];
+
+    document.title = `${article.title} — Blog CEFARC`;
+
+    const formatParagraphWithFootnotes = (text) => {
+      const escaped = escapeHtml(text);
+      return escaped.replace(/\[(\d+)\]/g, (_, num) => {
+        return `<sup class="footnote-ref" id="fnref-${num}"><a href="#fn-${num}" aria-label="Ver nota al pie ${num}">[${num}]</a></sup>`;
+      });
+    };
+
+    const tocItems = article.sections
+      .map(
+        (sec) => `<li><a class="article-toc__link" href="#${escapeHtml(sec.id)}">${escapeHtml(sec.heading)}</a></li>`
+      )
+      .join("");
+
+    const sectionMarkup = article.sections
+      .map(
+        (sec) => `
+          <section class="article-prose__section" id="${escapeHtml(sec.id)}">
+            <h2 class="article-prose__heading">${escapeHtml(sec.heading)}</h2>
+            ${sec.paragraphs.map((p) => `<p>${formatParagraphWithFootnotes(p)}</p>`).join("")}
+          </section>
+        `
+      )
+      .join("");
+
+    const footnotesMarkup = article.footnotes.length
+      ? `
+        <aside class="footnotes" id="notas" aria-labelledby="footnotes-heading">
+          <h2 class="footnotes__title" id="footnotes-heading">Notas y referencias</h2>
+          <ol class="footnotes__list">
+            ${article.footnotes
+              .map(
+                (fn) => `
+                  <li class="footnotes__item" id="fn-${fn.num}">
+                    <strong>[${fn.num}]</strong> ${escapeHtml(fn.text)}
+                    <a class="footnote-back" href="#fnref-${fn.num}" aria-label="Volver al texto en nota ${fn.num}">↩</a>
+                  </li>
+                `
+              )
+              .join("")}
+          </ol>
+        </aside>
+      `
+      : "";
+
+    const related = DATA.articles.filter((a) => a.slug !== article.slug).slice(0, 2);
+
+    articleRoot.innerHTML = `
+      <section class="page-hero">
+        <div class="hero__backdrop" aria-hidden="true"></div>
+        <div class="container page-hero__inner" style="max-width:880px;">
+          <nav class="breadcrumb" aria-label="Ruta de navegación">
+            <ol class="breadcrumb__list">
+              <li><a class="breadcrumb__link" href="./index.html">Inicio</a></li>
+              <li class="breadcrumb__sep" aria-hidden="true">/</li>
+              <li><a class="breadcrumb__link" href="./blog.html">Blog</a></li>
+              <li class="breadcrumb__sep" aria-hidden="true">/</li>
+              <li aria-current="page">${escapeHtml(article.category)}</li>
+            </ol>
+          </nav>
+          <p class="eyebrow eyebrow--accent-light">${escapeHtml(article.category)} · ${escapeHtml(article.date)} · ${escapeHtml(article.readingTime)}</p>
+          <h1 class="page-hero__title">${escapeHtml(article.title)}</h1>
+          <div class="article-hero-author">
+            <span class="author-avatar author-avatar--light" aria-hidden="true">${escapeHtml(article.author.initials)}</span>
+            <div>
+              <p class="article-hero-author__name">${escapeHtml(article.author.name)}</p>
+              <p class="article-hero-author__bio">${escapeHtml(article.author.bio)}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--light">
+        <div class="container article-layout">
+          <aside class="article-toc" aria-label="Índice del artículo">
+            <h2 class="article-toc__title">Contenido</h2>
+            <ul class="article-toc__list">
+              ${tocItems}
+              ${article.footnotes.length ? `<li><a class="article-toc__link" href="#notas">Notas y referencias</a></li>` : ""}
+            </ul>
+            <div style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--color-border-light);">
+              <a class="link-arrow link-arrow--cobalt" href="./blog.html">← Volver al Blog</a>
+            </div>
+          </aside>
+
+          <article class="article-prose">
+            ${sectionMarkup}
+            ${footnotesMarkup}
+          </article>
+        </div>
+      </section>
+
+      <section class="section section--light" style="border-top:1px solid var(--color-border-light);padding-top:3.5rem;">
+        <div class="container">
+          <p class="eyebrow eyebrow--cobalt">Lecturas relacionadas</p>
+          <h2 class="section__title" style="font-size:1.75rem;">Más publicaciones del Blog CEFARC</h2>
+          <div class="related-grid">
+            ${related
+              .map(
+                (rel) => `
+                  <article class="article-card" style="padding:1.5rem;">
+                    <div class="article-card__meta">
+                      <span>${escapeHtml(rel.category)}</span>
+                      <span class="article-card__date">${escapeHtml(rel.date)}</span>
+                    </div>
+                    <h3 class="article-card__title" style="font-size:1.22rem;">
+                      <a href="./articulo.html?slug=${encodeURIComponent(rel.slug)}">${escapeHtml(rel.title)}</a>
+                    </h3>
+                    <div style="margin-top:1rem;">
+                      <a class="link-arrow link-arrow--cobalt" href="./articulo.html?slug=${encodeURIComponent(rel.slug)}">Leer artículo <span aria-hidden="true">→</span></a>
+                    </div>
+                  </article>
+                `
+              )
+              .join("")}
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  /* 3. Directorio de miembros (quienes-somos.html) */
+  const directoryGrid = document.getElementById("directory-grid");
+  if (directoryGrid) {
+    const searchInput = document.getElementById("directory-search");
+    const filterSelect = document.getElementById("directory-filter");
+    const countEl = document.getElementById("directory-count");
+
+    const renderDirectory = () => {
+      const q = normalizeText(searchInput?.value || "");
+      const cat = filterSelect?.value || "Todos";
+
+      const filtered = DATA.members.filter((m) => {
+        const matchCat = cat === "Todos" || m.category === cat;
+        if (!matchCat) return false;
+        if (!q) return true;
+        return normalizeText(`${m.name} ${m.role} ${m.category} ${m.affiliation} ${m.bio}`).includes(q);
+      });
+
+      if (countEl) {
+        countEl.textContent = `${filtered.length} ${filtered.length === 1 ? "perfil mostrado" : "perfiles mostrados"}`;
+      }
+
+      if (!filtered.length) {
+        directoryGrid.innerHTML = `
+          <div class="empty-state" style="grid-column:1 / -1;">
+            <h3 class="empty-state__title">Sin coincidencias en el directorio</h3>
+            <p class="empty-state__text">Ajuste el texto de búsqueda o cambie el filtro de categoría.</p>
+          </div>
+        `;
+        return;
+      }
+
+      directoryGrid.innerHTML = filtered
+        .map(
+          (m) => `
+            <article class="member-card">
+              <div class="member-card__head">
+                <span class="author-avatar" aria-hidden="true">${escapeHtml(m.initials)}</span>
+                <div>
+                  <p class="member-card__category">${escapeHtml(m.category)}</p>
+                  <h3 class="member-card__name">${escapeHtml(m.name)}</h3>
+                </div>
+              </div>
+              <div>
+                <p class="member-card__role">${escapeHtml(m.role)}</p>
+                <p class="member-card__affiliation">${escapeHtml(m.affiliation)}</p>
+              </div>
+              <p class="member-card__bio">${escapeHtml(m.bio)}</p>
+              ${m.email ? `<a class="member-card__email" href="mailto:${escapeHtml(m.email)}">${escapeHtml(m.email)}</a>` : ""}
+            </article>
+          `
+        )
+        .join("");
+    };
+
+    if (searchInput) searchInput.addEventListener("input", renderDirectory);
+    if (filterSelect) filterSelect.addEventListener("change", renderDirectory);
+    renderDirectory();
+  }
+
+  /* 4. Portal de Actualidad (actualidad.html) */
+  const newsFeed = document.getElementById("news-feed");
+  if (newsFeed) {
+    const searchInput = document.getElementById("news-search");
+    const countEl = document.getElementById("news-count");
+    const chips = Array.from(document.querySelectorAll("[data-news-category]"));
+    let activeCat = "Todos";
+
+    const renderNews = () => {
+      const q = normalizeText(searchInput?.value || "");
+      const filtered = DATA.news.filter((item) => {
+        const matchCat = activeCat === "Todos" || item.category === activeCat;
+        if (!matchCat) return false;
+        if (!q) return true;
+        return normalizeText(`${item.title} ${item.summary} ${item.category}`).includes(q);
+      });
+
+      if (countEl) {
+        countEl.textContent = `${filtered.length} ${filtered.length === 1 ? "publicación" : "publicaciones"}`;
+      }
+
+      if (!filtered.length) {
+        newsFeed.innerHTML = `
+          <div class="empty-state">
+            <h3 class="empty-state__title">Sin comunicados coincidentes</h3>
+            <p class="empty-state__text">Intente con otra búsqueda o seleccione «Todos».</p>
+          </div>
+        `;
+        return;
+      }
+
+      newsFeed.innerHTML = filtered
+        .map(
+          (item) => `
+            <article class="article-card">
+              <div class="article-card__meta">
+                <span>${escapeHtml(item.category)}</span>
+                <span class="article-card__date">${escapeHtml(item.date)}</span>
+              </div>
+              <h2 class="article-card__title">${escapeHtml(item.title)}</h2>
+              <p class="article-card__excerpt">${escapeHtml(item.summary)}</p>
+              <div class="article-card__footer">
+                <button type="button" class="link-arrow link-arrow--cobalt" data-open-news="${escapeHtml(item.id)}">
+                  Leer comunicado <span aria-hidden="true">→</span>
+                </button>
+                ${item.ctaLink ? `<a class="link-arrow link-arrow--cobalt" href="${escapeHtml(item.ctaLink)}">${escapeHtml(item.ctaLabel)} <span aria-hidden="true">→</span></a>` : ""}
+              </div>
+            </article>
+          `
+        )
+        .join("");
+    };
+
+    chips.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeCat = btn.getAttribute("data-news-category") || "Todos";
+        chips.forEach((b) => b.classList.toggle("is-active", b === btn));
+        renderNews();
+      });
+    });
+
+    if (searchInput) searchInput.addEventListener("input", renderNews);
+    renderNews();
+  }
+
+  /* 5. Formación: agenda filtrable + carrusel de sesiones (formacion.html) */
+  const eventsFeed = document.getElementById("events-feed");
+  if (eventsFeed) {
+    const chips = Array.from(document.querySelectorAll("[data-event-category]"));
+    let activeCat = "Todos";
+
+    const renderEvents = () => {
+      const filtered = DATA.events.filter(
+        (ev) => activeCat === "Todos" || ev.category === activeCat
+      );
+
+      eventsFeed.innerHTML = filtered
+        .map(
+          (ev) => `
+            <article class="event-row" role="listitem">
+              <div class="event-date" aria-label="${escapeHtml(ev.ariaDate)}">
+                <span class="event-date__day">${escapeHtml(ev.day)}</span>
+                <span class="event-date__month">${escapeHtml(ev.month)}</span>
+              </div>
+              <div class="event-info">
+                <p class="event-info__category">${escapeHtml(ev.category)}</p>
+                <h3 class="event-info__title">${escapeHtml(ev.title)}</h3>
+                <p class="event-info__meta">${escapeHtml(ev.meta)}</p>
+              </div>
+              <div class="event-action">
+                <button
+                  type="button"
+                  class="link-arrow link-arrow--cobalt"
+                  data-open-modal="inscripcion"
+                  data-event="${escapeHtml(ev.modalValue)}"
+                >
+                  Inscripciones <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </article>
+          `
+        )
+        .join("");
+    };
+
+    chips.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeCat = btn.getAttribute("data-event-category") || "Todos";
+        chips.forEach((b) => b.classList.toggle("is-active", b === btn));
+        renderEvents();
+      });
+    });
+
+    renderEvents();
+  }
+
+  const sessionsTrack = document.getElementById("sessions-track");
+  if (sessionsTrack) {
+    sessionsTrack.innerHTML = DATA.sessions
+      .map(
+        (s) => `
+          <article class="session-card">
+            <div>
+              <p class="session-card__tag">${escapeHtml(s.tag)}</p>
+              <h3 class="session-card__title">${escapeHtml(s.title)}</h3>
+              <p class="session-card__meta">${escapeHtml(s.meta)}</p>
+              <p class="session-card__summary">${escapeHtml(s.summary)}</p>
+            </div>
+            <p class="session-card__footer">${escapeHtml(s.linkLabel)}</p>
+          </article>
+        `
+      )
+      .join("");
+
+    const prevBtn = document.getElementById("carousel-prev");
+    const nextBtn = document.getElementById("carousel-next");
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => {
+        sessionsTrack.scrollBy({ left: -340, behavior: "smooth" });
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => {
+        sessionsTrack.scrollBy({ left: 340, behavior: "smooth" });
+      });
+    }
+  }
+
+  /* 6. Investigación y documentos (investigacion.html) */
+  const researchGroupsEl = document.getElementById("research-groups");
+  if (researchGroupsEl) {
+    researchGroupsEl.innerHTML = DATA.researchGroups
+      .map(
+        (g) => `
+          <article class="research-card">
+            <span class="research-card__num" aria-hidden="true">${escapeHtml(g.number)}</span>
+            <h3 class="research-card__title">${escapeHtml(g.title)}</h3>
+            <p class="research-card__text">${escapeHtml(g.text)}</p>
+          </article>
+        `
+      )
+      .join("");
+  }
+
+  const papersEl = document.getElementById("institutional-papers");
+  if (papersEl) {
+    papersEl.innerHTML = DATA.institutionalPapers
+      .map(
+        (p) => `
+          <article class="doc-row">
+            <div>
+              <p class="doc-row__eyebrow">${escapeHtml(p.type)} · ${escapeHtml(p.date)}</p>
+              <h3 class="doc-row__title">${escapeHtml(p.title)}</h3>
+              <p class="doc-row__summary">${escapeHtml(p.summary)}</p>
+            </div>
+            <span class="doc-row__status">${escapeHtml(p.status)}</span>
+          </article>
+        `
+      )
+      .join("");
+  }
+
+  /* 7. Normativas institucionales (normativas.html) */
+  const normativasEl = document.getElementById("normativas-docs");
+  if (normativasEl) {
+    normativasEl.innerHTML = DATA.regulations
+      .map(
+        (r) => `
+          <article class="doc-row doc-row--light">
+            <div>
+              <p class="doc-row__eyebrow">${escapeHtml(r.code)}</p>
+              <h3 class="doc-row__title">${escapeHtml(r.title)}</h3>
+              <p class="doc-row__summary">${escapeHtml(r.summary)}</p>
+            </div>
+            <span class="doc-row__status">${escapeHtml(r.status)}</span>
+          </article>
+        `
+      )
+      .join("");
+  }
 })();
