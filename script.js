@@ -17,8 +17,7 @@
     ? DATA.events.map((ev) => ev.modalValue)
     : [
         "Foro Nacional sobre Arbitraje en Contrataciones con el Estado y Control Judicial del Laudo (18 MAY)",
-        "Conferencia Magistral: Estándares Probatorios y Bifurcación en el Arbitraje Comercial (06 JUN)",
-        "Taller Práctico de Redacción de Convenios Arbitrales y Escritos Postulatorios (22 JUL)"
+        "Conferencia Magistral: Estándares Probatorios y Bifurcación en el Arbitraje Comercial (06 JUN)"
       ];
 
   const navToggle = document.getElementById("nav-toggle");
@@ -531,11 +530,8 @@
               CEFARC se gobierna bajo principios de colegialidad, alternancia directiva y mérito académico.
             </p>
             <ul class="modal-list">
-              <li><strong>Dirección General:</strong> Gabriel Alejandro Cruz · cefarccirculodeestudios@gmail.com</li>
-              <li><strong>Secretaría General:</strong> Luis Sebastian Crespo Herrera</li>
-              <li><strong>Comisión de Publicaciones y Editorial:</strong> [Nombre y apellidos del representante]</li>
-              <li><strong>Comisión de Formación y Eventos:</strong> [Nombre y apellidos del representante]</li>
-              <li><strong>Secretaría de Membresía y Relaciones Institucionales:</strong> [Nombre y apellidos del representante]</li>
+              <li><strong>Dirección General:</strong> Gabriel Alejandro Cruz Vega · Universidad Privada Antenor Orrego - UPAO · gabrielalejandrocruzvega@gmail.com</li>
+              <li><strong>Secretaría General:</strong> Luis Sebastian Crespo Herrera · Universidad Privada Antenor Orrego - UPAO · cefarccirculodeestudios@gmail.com</li>
             </ul>
             <div class="modal-actions">
               <a class="btn btn--outline-dark btn--sm" href="./quienes-somos.html#directorio">Ver directorio completo</a>

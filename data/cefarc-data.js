@@ -19,12 +19,12 @@ window.CEFARC_DATA = {
   /* Directorio de representantes y miembros (quienes-somos.html) */
   members: [
     {
-      id: "gabriel-cruz",
-      name: "Gabriel Alejandro Cruz",
+      id: "gabriel-alejandro-cruz-vega",
+      name: "Gabriel Alejandro Cruz Vega",
       role: "Dirección General",
       category: "Junta Directiva",
-      affiliation: "[Facultad / Universidad — Trujillo]",
-      email: "cefarccirculodeestudios@gmail.com",
+      affiliation: "Universidad Privada Antenor Orrego - UPAO",
+      email: "gabrielalejandrocruzvega@gmail.com",
       initials: "GC",
       bio: "Representante institucional de CEFARC. Coordina la estrategia académica, las líneas de investigación y la vinculación interinstitucional del círculo."
     },
@@ -33,60 +33,10 @@ window.CEFARC_DATA = {
       name: "Luis Sebastian Crespo Herrera",
       role: "Secretaría General",
       category: "Junta Directiva",
-      affiliation: "[Facultad / Universidad — Trujillo]",
+      affiliation: "Universidad Privada Antenor Orrego - UPAO",
       email: "cefarccirculodeestudios@gmail.com",
       initials: "LC",
       bio: "Responsable de la gestión administrativa, actas colegiadas, articulación de comisiones y seguimiento de los acuerdos académicos de CEFARC."
-    },
-    {
-      id: "comision-editorial",
-      name: "[Nombre y apellidos por designar]",
-      role: "Comisión de Publicaciones y Editorial",
-      category: "Comisiones",
-      affiliation: "[Universidad — Perú]",
-      email: "cefarccirculodeestudios@gmail.com",
-      initials: "CE",
-      bio: "Dirige la recepción, revisión preliminar, coordinación de pares y edición digital del Blog CEFARC y de los cuadernos de jurisprudencia."
-    },
-    {
-      id: "comision-formacion",
-      name: "[Nombre y apellidos por designar]",
-      role: "Comisión de Formación y Eventos",
-      category: "Comisiones",
-      affiliation: "[Universidad — Perú]",
-      email: "cefarccirculodeestudios@gmail.com",
-      initials: "CF",
-      bio: "Planifica los foros nacionales, conferencias magistrales, talleres prácticos y programas de preparación para competencias arbitrales."
-    },
-    {
-      id: "secretaria-membresia",
-      name: "[Nombre y apellidos por designar]",
-      role: "Secretaría de Membresía y Relaciones Institucionales",
-      category: "Comisiones",
-      affiliation: "[Universidad — Perú]",
-      email: "cefarccirculodeestudios@gmail.com",
-      initials: "SM",
-      bio: "Conduce las convocatorias semestrales de ingreso, la inducción de miembros aspirantes y la coordinación con círculos y centros arbitrales."
-    },
-    {
-      id: "espacio-investigador",
-      name: "[Investigador Asociado — Convocatoria 2027]",
-      role: "Investigador Asociado",
-      category: "Investigadores Asociados",
-      affiliation: "[Universidad o Estudio Jurídico]",
-      email: "",
-      initials: "IA",
-      bio: "Perfil reservado para egresados, docentes invitados y especialistas que colaboran con artículos doctrinales y sesiones académicas."
-    },
-    {
-      id: "espacio-ordinario",
-      name: "[Miembro Ordinario — Convocatoria 2027]",
-      role: "Miembro Ordinario",
-      category: "Miembros Ordinarios",
-      affiliation: "[Facultad de Derecho — Trujillo]",
-      email: "",
-      initials: "MO",
-      bio: "Espacio reservado para integrantes activos de los grupos permanentes de investigación en arbitraje comercial, contratación pública y MASC."
     }
   ],
 
@@ -367,15 +317,6 @@ window.CEFARC_DATA = {
       title: "Conferencia Magistral: Estándares Probatorios y Bifurcación en el Arbitraje Comercial",
       meta: "Modalidad virtual · 19:00 – 20:30 h · [Transmisión vía Zoom]",
       modalValue: "Conferencia Magistral: Estándares Probatorios y Bifurcación en el Arbitraje Comercial (06 JUN)"
-    },
-    {
-      day: "22",
-      month: "Jul",
-      ariaDate: "22 de julio de 2027",
-      category: "Taller",
-      title: "Taller Práctico de Redacción de Convenios Arbitrales y Escritos Postulatorios",
-      meta: "Modalidad presencial · 16:00 – 19:00 h · [Sede académica], Trujillo",
-      modalValue: "Taller Práctico de Redacción de Convenios Arbitrales y Escritos Postulatorios (22 JUL)"
     }
   ],
 
