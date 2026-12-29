@@ -277,10 +277,10 @@ window.CEFARC_DATA = {
       body: [
         "El Círculo de Estudios y Formación en Arbitraje y Resolución de Conflictos (CEFARC) prepara su próxima convocatoria semestral dirigida a estudiantes y jóvenes egresados con vocación por la investigación jurídica y el debate arbitral.",
         "El proceso comprende evaluación curricular, manifestación de interés en un grupo permanente de estudio y entrevista académica con representantes del círculo. Las fechas exactas se confirmarán a través de nuestros canales oficiales.",
-        "Los interesados pueden registrar su preinscripción en el apartado de Membresía o escribir a cefarccirculodeestudios@gmail.com."
+        "Los interesados pueden registrar su preinscripción en el apartado de Postulación o escribir a cefarccirculodeestudios@gmail.com."
       ],
       ctaLink: "./membresia.html",
-      ctaLabel: "Ir a Membresía"
+      ctaLabel: "Ir a Postulación"
     },
     {
       id: "nota-jurisprudencial-2027",

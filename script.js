@@ -296,6 +296,123 @@
 
   document.querySelectorAll("[data-inline-form]").forEach((form) => {
     attachFormHandler(form, (msg, targetForm) => {
+      const formType = targetForm.getAttribute("data-form-type");
+
+      if (formType === "page-membresia") {
+        const submitBtn = targetForm.querySelector('button[type="submit"]');
+        const originalBtnText = submitBtn ? submitBtn.textContent : "Enviar postulación";
+        const existingError = targetForm.querySelector("[data-submit-error]");
+        if (existingError) existingError.remove();
+
+        const nombre = targetForm.querySelector("#pmem-nombre")?.value.trim() || "";
+        const correo = targetForm.querySelector("#pmem-correo")?.value.trim() || "";
+        const universidad = targetForm.querySelector("#pmem-universidad")?.value.trim() || "";
+        const perfil = targetForm.querySelector("#pmem-perfil")?.value || "";
+        const comision = targetForm.querySelector("#pmem-comision")?.value || "";
+        const honey = targetForm.querySelector('input[name="_honey"]')?.value || "";
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Enviando postulación...";
+        }
+
+        const payload = {
+          "Nombre y apellidos": nombre,
+          "Correo electrónico": correo,
+          "Universidad o institución": universidad,
+          "Modalidad de interés": perfil,
+          "Grupo de investigación preferente": comision,
+          "Declaración aceptada": "Sí",
+          "_subject": `Nueva postulación CEFARC — ${nombre}`,
+          "_replyto": correo,
+          "_template": "table",
+          "_captcha": "false",
+          "_honey": honey
+        };
+
+        fetch("https://formsubmit.co/ajax/cefarccirculodeestudios@gmail.com", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify(payload)
+        })
+          .then(async (response) => {
+            let data = {};
+            try {
+              data = await response.json();
+            } catch (e) {
+              data = {};
+            }
+            if (!response.ok || data.success === "false" || data.success === false) {
+              throw new Error(data.message || "No se pudo completar el envío automático.");
+            }
+            const resultEl = document.createElement("div");
+            resultEl.className = "form-success";
+            resultEl.setAttribute("role", "status");
+            resultEl.setAttribute("aria-live", "polite");
+            resultEl.innerHTML = `
+              <h3 class="form-success__title">Postulación enviada con éxito</h3>
+              <p class="form-success__text">Gracias por postular a CEFARC. Tu información fue enviada correctamente a <strong>cefarccirculodeestudios@gmail.com</strong>.</p>
+              <div class="modal-actions" style="justify-content:flex-start;">
+                <button type="button" class="btn btn--outline-dark btn--sm" data-reset-inline>Enviar otra postulación</button>
+              </div>
+            `;
+            const wrapper = targetForm.parentElement;
+            targetForm.hidden = true;
+            wrapper.appendChild(resultEl);
+
+            if (typeof showToast === "function") {
+              showToast("Postulación enviada a cefarccirculodeestudios@gmail.com.");
+            }
+
+            const resetBtn = resultEl.querySelector("[data-reset-inline]");
+            resetBtn.addEventListener("click", () => {
+              resultEl.remove();
+              targetForm.reset();
+              targetForm.hidden = false;
+              const firstInput = targetForm.querySelector("input, select, textarea");
+              if (firstInput) firstInput.focus();
+            });
+          })
+          .catch(() => {
+            const subject = encodeURIComponent(`Nueva postulación CEFARC — ${nombre}`);
+            const body = encodeURIComponent(
+              [
+                "Hola, equipo de CEFARC:",
+                "",
+                "Remito mis datos de postulación:",
+                `- Nombre y apellidos: ${nombre}`,
+                `- Correo electrónico: ${correo}`,
+                `- Universidad o institución: ${universidad}`,
+                `- Modalidad de interés: ${perfil}`,
+                `- Grupo de investigación preferente: ${comision}`,
+                "- Declaración aceptada: Sí"
+              ].join("\n")
+            );
+            const mailtoUrl = `mailto:cefarccirculodeestudios@gmail.com?subject=${subject}&body=${body}`;
+
+            const errBox = document.createElement("div");
+            errBox.setAttribute("role", "alert");
+            errBox.setAttribute("data-submit-error", "true");
+            errBox.style.cssText =
+              "margin-bottom:1rem;padding:0.85rem 1rem;border:1px solid var(--color-error);background:#FDF2F3;color:var(--color-navy);font-size:0.9rem;border-radius:var(--radius-sm);";
+            errBox.innerHTML = `
+              <p style="margin:0 0 0.5rem;"><strong>No se pudo completar el envío automático.</strong> Sus datos siguen aquí para que no los pierda. Puede intentarlo nuevamente o enviarlos directamente por correo:</p>
+              <a href="${mailtoUrl}" style="color:var(--color-cobalt);font-weight:600;text-decoration:underline;">Abrir correo con mis datos listos para cefarccirculodeestudios@gmail.com</a>
+            `;
+            targetForm.insertBefore(errBox, targetForm.querySelector(".form__footer"));
+          })
+          .finally(() => {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = originalBtnText;
+            }
+          });
+        return;
+      }
+
       const resultEl = document.createElement("div");
       resultEl.className = "form-success";
       resultEl.setAttribute("role", "status");
