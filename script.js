@@ -531,7 +531,7 @@
             </p>
             <ul class="modal-list">
               <li><strong>Dirección General:</strong> Gabriel Alejandro Cruz Vega · Universidad Privada Antenor Orrego - UPAO · gabrielalejandrocruzvega@gmail.com</li>
-              <li><strong>Secretaría General:</strong> Luis Sebastian Crespo Herrera · Universidad Privada Antenor Orrego - UPAO · cefarccirculodeestudios@gmail.com</li>
+              <li><strong>Secretaría General:</strong> Luis Sebastian Crespo Herrera · Universidad Privada Antenor Orrego - UPAO · luiscrespo2705@gmail.com</li>
             </ul>
             <div class="modal-actions">
               <a class="btn btn--outline-dark btn--sm" href="./quienes-somos.html#directorio">Ver directorio completo</a>

@@ -34,7 +34,7 @@ window.CEFARC_DATA = {
       role: "Secretaría General",
       category: "Junta Directiva",
       affiliation: "Universidad Privada Antenor Orrego - UPAO",
-      email: "cefarccirculodeestudios@gmail.com",
+      email: "luiscrespo2705@gmail.com",
       initials: "LC",
       bio: "Responsable de la gestión administrativa, actas colegiadas, articulación de comisiones y seguimiento de los acuerdos académicos de CEFARC."
     }
